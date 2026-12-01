@@ -1,5 +1,6 @@
-# South Sudan conflict snapshot – October 2026
+# South Sudan Conflict Monitor
 
-One-page snapshot of conflict and intercommunal violence in South Sudan, 30 September – 26 October 2026, drawn from an open-source incident collection. Tolls and attributions are as reported and alleged; unverified.
+Monthly dashboards of organised fighting, intercommunal violence and attacks on aid workers in South Sudan. Tolls and attributions are as reported and alleged; unverified.
 
-Open `index.html` in a browser, or view it through GitHub Pages.
+- **November 2026** (1–29 Nov): `november-2026/index.html`
+- **October 2026** (30 Sep – 26 Oct): `index.html`
