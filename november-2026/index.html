@@ -105,7 +105,7 @@ h3{font-weight:700;font-size:12.5px;margin:0 0 6px;color:var(--blue)}
     <button class="theme" id="theme" type="button">Light / dark</button>
     <div>
       <div class="kicker"><b>South Sudan Conflict Monitor</b><span>Monthly incident dashboard</span></div>
-      <h1>Government forces <em>took the offensive</em> in the west as cattle raids turned deadlier</h1>
+      <h1>Organised conflict intersects with <em>electoral processes</em>, SPLA-IO internal rivalry and intercommunal dynamics</h1>
       <p class="dek" id="dek"></p>
     </div>
     <div class="period"><strong>November 2026</strong>1 – 29 Nov · Compiled 1 Dec 2026</div>
@@ -116,25 +116,25 @@ h3{font-weight:700;font-size:12.5px;margin:0 0 6px;color:var(--blue)}
 
   <section class="main">
     <div class="sec-t">
-      <div><span class="label">Organised fighting · where</span><h2>The SSPDF pushed into Wau, Raja and Tambura while the SPLA-IO fought itself in Leer</h2></div>
+      <div><span class="label">Organised fighting · where</span><h2>SSPDF operations reported in Wau, Raja and Tambura; alleged SPLA-IO factional clashes in Leer</h2></div>
       <div class="legend" id="legend"></div>
     </div>
     <div>
       <div class="chart" id="map"></div>
-      <p class="note">Coloured circles: organised-force incidents sized by reported deaths (rings: none reported). Grey circles: intercommunal and cattle-raiding incidents sized by deaths. Outlines and some locations approximate.</p>
+      <p class="note">Coloured circles: organised-force incidents sized by reported fatalities (rings: none reported). Grey circles: intercommunal and cattle-raiding incidents sized by fatalities. Outlines and some locations approximate.</p>
     </div>
     <div>
       <h3>Who fought whom</h3>
       <div class="chart" id="dyads"></div>
       <div class="split"><h3>Initiative in SSPDF–opposition clashes</h3><div class="chart" id="initiative"></div></div>
-      <div class="split"><h3>Deaths by state · <span style="color:var(--gov)">organised</span> vs <span style="color:var(--blue-lt)">intercommunal</span></h3><div class="chart" id="states"></div></div>
+      <div class="split"><h3>Fatalities by state · <span style="color:var(--gov)">organised</span> vs <span style="color:var(--blue-lt)">intercommunal</span></h3><div class="chart" id="states"></div></div>
     </div>
     <aside class="takeaways" id="takeaways"></aside>
   </section>
 
   <section class="when">
     <span class="label">Organised fighting · when</span>
-    <h2 style="margin-bottom:6px">Fighting peaked mid-month, from Nabiama and Motot to the Bazia corridor</h2>
+    <h2 style="margin-bottom:6px">Organised-force incidents peaked mid-month, from Nabiama and Motot to the Bazia corridor</h2>
     <div class="chart" id="timeline"></div>
   </section>
 
@@ -143,16 +143,16 @@ h3{font-weight:700;font-size:12.5px;margin:0 0 6px;color:var(--blue)}
       <span class="label">Incident log</span>
       <h2 style="margin-bottom:2px">All 88 conflict-related incidents</h2>
       <div class="filt" id="filt"></div>
-      <div class="log"><table><thead><tr><th>Date</th><th>Where</th><th>What happened</th><th style="text-align:right">Deaths</th></tr></thead><tbody id="logb"></tbody></table></div>
+      <div class="log"><table><thead><tr><th>Date</th><th>Where</th><th>What happened</th><th style="text-align:right">Fatalities</th></tr></thead><tbody id="logb"></tbody></table></div>
     </div>
     <div>
-      <span class="label">Weekly deaths</span>
-      <h2 style="margin-bottom:6px">Raids drove the toll; battles stayed small</h2>
+      <span class="label">Weekly fatalities</span>
+      <h2 style="margin-bottom:6px">Intercommunal violence accounted for most fatalities</h2>
       <div class="chart" id="weekly"></div>
-      <p class="note">The 15–21 November spike reflects the attack on a Luacjang cattle camp in Tonj East (21 Nov), recorded with at least 87 dead and attributed variously to Mayendit youth and SPLA-IO elements.</p>
+      <p class="note">The 15–21 November peak reflects the attack on a Luacjang cattle camp in Tonj East (21 Nov), recorded with at least 87 fatalities. Attribution is disputed: sources cite armed youth from Mayendit, while officials allege SPLA-IO involvement, which an SPLA-IO faction denies.</p>
     </div>
   </section>
-  <footer class="foot"><span>Sources: IMS incident data (1–25 Nov), open-source reporting (Radio Tamazuj, Eye Radio, Sudans Post, Radio Yei and others), media monitoring and field reporting; 88 incidents, 1–29 Nov 2026. Tolls and attributions as reported and alleged; unverified. Incidents for 26–29 Nov are likely undercounted.</span><span>October baseline from a separate open-source collection; comparisons are indicative.</span></footer>
+  <footer class="foot"><span>Source: open-source information. 88 incidents, 1–29 Nov 2026. Fatalities and attributions are as reported and alleged, and have not been independently verified.</span><span>October comparisons are indicative.</span></footer>
 </article>
 
 <script>
@@ -164,11 +164,11 @@ const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n
 const fmt = d3.format(","), pct = d3.format(".0%"), dFmt = d3.utcFormat("%-d %b");
 const sum = (a, k = "deaths") => a.reduce((s, r) => s + (+r[k] || 0), 0);
 const DY = [
-  ["gov", "SSPDF vs SPLA-IO / NAS", "--gov"],
-  ["intra", "SPLA-IO infighting (Oyet vs Kaba)", "--intra"],
-  ["civ", "Opposition attacks on civilians", "--cross"],
-  ["wa", "White Army-linked violence", "--youth"],
-  ["unk", "Unattributed armed attacks", "--local"],
+  ["gov", "Alleged SSPDF–SPLA-IO / NAS clashes", "--gov"],
+  ["intra", "Alleged SPLA-IO factional clashes (Oyet vs Kaba)", "--intra"],
+  ["civ", "Alleged SPLA-IO / NAS attacks", "--cross"],
+  ["wa", "Alleged White Army attacks", "--youth"],
+  ["unk", "Attacks by unidentified armed groups", "--local"],
 ];
 const DYC = () => Object.fromEntries(DY.map(([k, , v]) => [k, css(v)]));
 const DYN = Object.fromEntries(DY.map(([k, n]) => [k, n]));
@@ -202,17 +202,17 @@ function drawHead() {
   const d = document.getElementById("dek"); d.replaceChildren();
   const b = (t) => { const e = document.createElement("b"); e.textContent = t; return e; };
   const ss = GOVOPP.filter(r => initBy(r) === "SSPDF").length;
-  d.append(b(fmt(total)), " reported deaths in ", b(String(INCIDENTS.length)), " conflict-related incidents. Intercommunal raids caused ", b(pct(commDeaths / total)),
-    " of deaths, while the SSPDF launched ", b(String(ss)), " of ", b(String(GOVOPP.length)), " clashes with the opposition and the SPLA-IO allegedly targeted the SPLM primaries and election logistics in Western Equatoria.");
+  d.append(b(fmt(total)), " reported fatalities in ", b(String(INCIDENTS.length)), " conflict-related incidents. Intercommunal violence accounted for ", b(pct(commDeaths / total)),
+    " of fatalities. The SSPDF reportedly initiated ", b(String(ss)), " of ", b(String(GOVOPP.length)), " clashes with opposition forces, and SPLM primaries and election logistics in Western Equatoria were reportedly attacked.");
   const C = document.getElementById("cards"); C.replaceChildren();
   const abducted = sum(AID, "kn");
   const F = [
-    ["Reported deaths", total, OCT.total_deaths, `${fmt(injured)} injured`, true],
+    ["Reported fatalities", total, OCT.total_deaths, `${fmt(injured)} injured`, true],
     ["Incidents recorded", INCIDENTS.length, null, `${COMM.length} intercommunal · ${ENG.length} organised`],
-    ["Intercommunal deaths", commDeaths, OCT.intercommunal_deaths, null, true],
+    ["Intercommunal fatalities", commDeaths, OCT.intercommunal_deaths, null, true],
     ["Organised-force incidents", ENG.length, OCT.organised_incidents],
-    ["Organised-force deaths", engDeaths, OCT.organised_deaths],
-    ["Attacks on aid workers", AID.length, null, "abductions in Yei, a GOAL staff member killed"],
+    ["Organised-force fatalities", engDeaths, OCT.organised_deaths],
+    ["Attacks on aid workers", AID.length, null, "incl. abductions in Yei; one aid worker killed"],
   ];
   F.forEach(([k, v, prev, note, hot]) => {
     const c = document.createElement("div"); c.className = "card" + (hot ? " hot" : "");
@@ -222,7 +222,7 @@ function drawHead() {
     if (prev != null) { const diff = v - prev, s = document.createElement("span"); s.className = diff > 0 ? "up" : "down"; s.textContent = (diff > 0 ? "▲ " : "▼ ") + fmt(Math.abs(diff)); dd.append(s, ` from ${fmt(prev)}`); }
     else dd.textContent = note;
     c.append(a, n, dd);
-    if (k === "Intercommunal deaths") { const bar = document.createElement("div"); bar.className = "bar"; bar.style.width = pct(commDeaths / total); c.appendChild(bar); const x = document.createElement("div"); x.className = "d"; x.textContent = `${pct(commDeaths / total)} of all deaths`; c.appendChild(x); }
+    if (k === "Intercommunal fatalities") { const bar = document.createElement("div"); bar.className = "bar"; bar.style.width = pct(commDeaths / total); c.appendChild(bar); const x = document.createElement("div"); x.className = "d"; x.textContent = `${pct(commDeaths / total)} of all fatalities`; c.appendChild(x); }
     C.appendChild(c);
   });
   const L = document.getElementById("legend"); L.replaceChildren(); const col = DYC();
@@ -257,13 +257,13 @@ function drawMap() {
     g.append("line").attr("x1", x + dx * rr * .7).attr("y1", y + dy * rr * .7).attr("x2", lx - dx * 2).attr("y2", ly).attr("stroke", css("--ink-2")).attr("stroke-width", .7);
     g.append("text").attr("x", lx).attr("y", ly).attr("dy", ".32em").attr("text-anchor", dx > 0 ? "start" : "end").attr("font-size", 11).attr("font-weight", 600).attr("fill", css("--ink")).attr("paint-order", "stroke").attr("stroke", css("--land")).attr("stroke-width", 3).text(text); };
   const big = (pred) => INCIDENTS.filter(pred).sort((a, b) => b.deaths - a.deaths)[0];
-  lab(big(r => r.dyad === "gov" && r.county === "Tambura"), "Nabiama · 15 SSPDF killed", 1, -1);
+  lab(big(r => r.dyad === "gov" && r.county === "Tambura"), "Nabiama · 15 reported killed", 1, -1);
   lab(big(r => r.county === "Tonj East"), "Tonj East cattle camp · 87", -1, 1);
-  lab(big(r => r.dyad === "intra"), "Adok · SPLA-IO infighting", 1, 1);
-  lab(big(r => r.county === "Uror" && r.dyad === "gov"), "Motot · SSPDF repelled", 1, -1);
+  lab(big(r => r.dyad === "intra"), "Adok · alleged factional clashes", 1, 1);
+  lab(big(r => r.county === "Uror" && r.dyad === "gov"), "Motot · Uror clashes", 1, -1);
   lab(big(r => r.county === "Raja"), "Raja · Dulli cantonment", 1, -1);
   const k = g.append("g").attr("transform", `translate(${W - 120},${Math.round(H * 0.58)})`);
-  k.append("text").attr("font-size", 9.5).attr("letter-spacing", ".1em").attr("fill", css("--ink-3")).text("DEATHS");
+  k.append("text").attr("font-size", 9.5).attr("letter-spacing", ".1em").attr("fill", css("--ink-3")).text("FATALITIES");
   [[5, 10], [20, 36], [80, 80]].forEach(([v, x]) => { const r = rad(v); k.append("circle").attr("cx", x).attr("cy", 48 - r).attr("r", r).attr("fill", "none").attr("stroke", css("--ink-3")); k.append("text").attr("x", x).attr("y", 60).attr("text-anchor", "middle").attr("font-size", 9.5).attr("fill", css("--ink-2")).text(v); });
 }
 
@@ -276,9 +276,9 @@ function drawDyads() {
   rows.forEach((r, i) => {
     const y = i * rh;
     svg.append("text").attr("x", 0).attr("y", y + 11).attr("font-size", 11.5).attr("fill", css("--ink")).text(r.n);
-    const gg = svg.append("g").attr("transform", `translate(0,${y + 17})`).on("mousemove", ev => dyTip.show(ev, "November", r.n, [`${r.inc} incidents`, `${r.d} reported deaths`])).on("mouseleave", dyTip.hide);
+    const gg = svg.append("g").attr("transform", `translate(0,${y + 17})`).on("mousemove", ev => dyTip.show(ev, "November", r.n, [`${r.inc} incidents`, `${r.d} reported fatalities`])).on("mouseleave", dyTip.hide);
     for (let j = 0; j < r.inc; j++) gg.append("rect").attr("x", j * (bw / mx)).attr("y", 0).attr("width", Math.max(2, bw / mx - 2)).attr("height", 10).attr("rx", 2).attr("fill", col[r.k]);
-    gg.append("text").attr("x", r.inc * (bw / mx) + 6).attr("y", 5).attr("dy", ".35em").attr("font-size", 11).attr("fill", css("--ink-2")).text(`${r.inc} · ${r.d} killed`);
+    gg.append("text").attr("x", r.inc * (bw / mx) + 6).attr("y", 5).attr("dy", ".35em").attr("font-size", 11).attr("fill", css("--ink-2")).text(`${r.inc} · ${r.d} fatalities`);
   });
 }
 
@@ -289,9 +289,9 @@ function drawInitiative() {
   const x = d3.scaleLinear([0, GOVOPP.length], [0, W]);
   svg.append("rect").attr("x", 0).attr("width", x(gv) - 2).attr("height", 18).attr("rx", 3).attr("fill", css("--blue"));
   svg.append("rect").attr("x", x(gv)).attr("width", x(io)).attr("height", 18).attr("rx", 3).attr("fill", css("--gov"));
-  svg.append("text").attr("x", 8).attr("y", 9).attr("dy", ".35em").attr("font-size", 11).attr("font-weight", 600).attr("fill", "#fff").text(`SSPDF initiated · ${gv}`);
-  svg.append("text").attr("x", x(gv) + 8).attr("y", 9).attr("dy", ".35em").attr("font-size", 11).attr("font-weight", 600).attr("fill", "#fff").text(W < 460 ? `${io}` : `Opposition · ${io}`);
-  svg.append("text").attr("y", 36).attr("font-size", 11).attr("fill", css("--ink-3")).text(W < 460 ? `SSPDF initiated ${pct(gv / GOVOPP.length)} of ${GOVOPP.length} clashes.` : `The SSPDF initiated ${pct(gv / GOVOPP.length)} of ${GOVOPP.length} clashes (October: the SPLA-IO led).`);
+  svg.append("text").attr("x", 8).attr("y", 9).attr("dy", ".35em").attr("font-size", 11).attr("font-weight", 600).attr("fill", "#fff").text(`SSPDF reportedly initiated · ${gv}`);
+  svg.append("text").attr("x", x(gv) + 8).attr("y", 9).attr("dy", ".35em").attr("font-size", 11).attr("font-weight", 600).attr("fill", "#fff").text(W < 340 ? `${io}` : `Opposition · ${io}`);
+  svg.append("text").attr("y", 36).attr("font-size", 11).attr("fill", css("--ink-3")).text(W < 460 ? `SSPDF reportedly initiated ${pct(gv / GOVOPP.length)} of ${GOVOPP.length}.` : `The SSPDF reportedly initiated ${pct(gv / GOVOPP.length)} of ${GOVOPP.length} clashes (October: mostly SPLA-IO-initiated).`);
 }
 
 const stBox = document.getElementById("states"), stTip = tipFor(stBox);
@@ -299,12 +299,12 @@ function drawStates() {
   const rows = d3.rollups(INCIDENTS.filter(r => r.dyad !== "aid"), v => ({ o: sum(v.filter(r => r.category === "Organised forces")), c: sum(v.filter(r => r.category !== "Organised forces")) }), r => r.state)
     .filter(([, v]) => v.o + v.c > 0).sort((a, b) => (b[1].o + b[1].c) - (a[1].o + a[1].c)).slice(0, 7);
   const W = Math.max(280, stBox.clientWidth), rh = 20, lw = 118, H = rows.length * rh + 4;
-  const svg = svgIn(stBox, W, H, "Deaths by state");
+  const svg = svgIn(stBox, W, H, "Fatalities by state");
   const x = d3.scaleLinear([0, d3.max(rows, r => r[1].o + r[1].c)], [0, W - lw - 40]);
   rows.forEach(([st, v], i) => {
     const y = i * rh;
     svg.append("text").attr("x", 0).attr("y", y + 8).attr("dy", ".35em").attr("font-size", 10.5).attr("fill", css("--ink")).text(st.replace("Western Bahr el Ghazal", "W. Bahr el Ghazal"));
-    const gg = svg.append("g").on("mousemove", ev => stTip.show(ev, st, `${v.o + v.c} reported deaths`, [`Organised forces: ${v.o}`, `Intercommunal: ${v.c}`])).on("mouseleave", stTip.hide);
+    const gg = svg.append("g").on("mousemove", ev => stTip.show(ev, st, `${v.o + v.c} reported fatalities`, [`Organised forces: ${v.o}`, `Intercommunal: ${v.c}`])).on("mouseleave", stTip.hide);
     gg.append("rect").attr("x", lw).attr("y", y + 2).attr("width", x(v.o)).attr("height", 12).attr("fill", css("--gov"));
     gg.append("rect").attr("x", lw + x(v.o)).attr("y", y + 2).attr("width", x(v.c)).attr("height", 12).attr("fill", css("--blue-lt"));
     svg.append("text").attr("x", lw + x(v.o + v.c) + 5).attr("y", y + 8).attr("dy", ".35em").attr("font-size", 10.5).attr("fill", css("--ink-2")).text(v.o + v.c);
@@ -351,7 +351,7 @@ function drawWeekly() {
     [["o", d.o, css("--gov"), "Organised forces"], ["c", d.c, css("--blue"), "Intercommunal"]].forEach(([k, v, c, n]) => {
       const xx = x0(d.l) + x1(k);
       svg.append("rect").attr("x", xx).attr("y", y(v)).attr("width", x1.bandwidth()).attr("height", y(0) - y(v)).attr("rx", 2).attr("fill", c)
-        .on("mousemove", ev => wkTip.show(ev, d.l, n, [`${v} reported deaths`])).on("mouseleave", wkTip.hide);
+        .on("mousemove", ev => wkTip.show(ev, d.l, n, [`${v} reported fatalities`])).on("mouseleave", wkTip.hide);
       svg.append("text").attr("x", xx + x1.bandwidth() / 2).attr("y", y(v) - 4).attr("text-anchor", "middle").attr("font-size", 10).attr("font-weight", 600).attr("fill", c).text(v);
     });
     svg.append("text").attr("x", x0(d.l) + x0.bandwidth() / 2).attr("y", H - 8).attr("text-anchor", "middle").attr("font-size", 10).attr("fill", css("--ink-2")).text(d.l);
@@ -384,9 +384,9 @@ function drawTakeaways() {
   const wes = sum(ENG.filter(r => r.state === "Western Equatoria"));
   const intra = ENG.filter(r => r.dyad === "intra").length;
   const T = [
-    ["The army took the initiative in the west", `The SSPDF launched ${ss} of ${GOVOPP.length} clashes with the opposition, clearing SPLA-IO positions in Wau, Raja and Tambura under the banner of disarmament, often to reopen access for county officials ahead of the vote.`],
-    ["The election became a target", `Western Equatoria was the deadliest organised-force theatre (${wes} deaths). SPLM primaries in Tambura, delegates in Mundri East and a commissioner carrying registration kits to Nagero were allegedly attacked.`],
-    ["Raids, not battles, drove the toll", `Intercommunal violence killed ${commDeaths}, about ${Math.round(commDeaths / engDeaths)} times the organised-force toll; the Tonj East cattle-camp attack alone left 87 dead. The SPLA-IO also fought itself ${intra} times in Leer.`],
+    ["SSPDF operations expanded in the west", `The SSPDF reportedly initiated ${ss} of ${GOVOPP.length} clashes with opposition forces, advancing on reported SPLA-IO positions in Wau, Raja and Tambura in operations framed as disarmament, in some cases linked to restoring access for county authorities ahead of the vote.`],
+    ["Organised conflict intersects with the electoral process", `Western Equatoria recorded the most organised-force fatalities (${wes}). SPLM primaries in Tambura, returning delegates in Mundri East and a commissioner's convoy carrying registration kits to Nagero were reportedly attacked.`],
+    ["Intercommunal violence accounted for most fatalities", `Intercommunal and cattle-raiding incidents accounted for ${commDeaths} reported fatalities, about ${Math.round(commDeaths / engDeaths)} times the organised-force figure, including at least 87 in the Tonj East cattle-camp attack. Alleged clashes between rival SPLA-IO factions were reported ${intra} times in Leer.`],
   ];
   const box = document.getElementById("takeaways"); box.replaceChildren(); const tt = document.createElement("span"); tt.className = "tt"; tt.textContent = "Key trends"; box.appendChild(tt);
   T.forEach(([h, p]) => { const d = document.createElement("div"); const b = document.createElement("b"); b.textContent = h; d.append(b, p); box.appendChild(d); });
