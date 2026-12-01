@@ -111,7 +111,7 @@ h3{font-weight:700;font-size:12.5px;margin:0 0 6px;color:var(--blue)}
     <div class="period"><strong>November 2026</strong>1 – 29 Nov · Compiled 1 Dec 2026</div>
   </header>
 
-  <div class="strip-head"><span class="label">Intensity of violence · all incidents</span><span class="label">Change vs October (indicative)</span></div>
+  <div class="strip-head"><span class="label">Intensity of violence · all incidents</span></div>
   <section class="cards" id="cards" aria-label="Headline figures"></section>
 
   <section class="main">
@@ -219,7 +219,7 @@ function drawHead() {
     const a = document.createElement("div"); a.className = "k"; a.textContent = k;
     const n = document.createElement("div"); n.className = "v"; n.textContent = fmt(v);
     const dd = document.createElement("div"); dd.className = "d";
-    if (prev != null) { const diff = v - prev, s = document.createElement("span"); s.className = diff > 0 ? "up" : "down"; s.textContent = (diff > 0 ? "▲ " : "▼ ") + fmt(Math.abs(diff)); dd.append(s, ` from ${fmt(prev)}`); }
+    if (prev != null) { const diff = v - prev, s = document.createElement("span"); s.className = diff > 0 ? "up" : "down"; s.textContent = (diff > 0 ? "▲ " : "▼ ") + fmt(Math.abs(diff)); dd.append(s, ` from ${fmt(prev)} in Oct`); }
     else dd.textContent = note;
     c.append(a, n, dd);
     if (k === "Intercommunal fatalities") { const bar = document.createElement("div"); bar.className = "bar"; bar.style.width = pct(commDeaths / total); c.appendChild(bar); const x = document.createElement("div"); x.className = "d"; x.textContent = `${pct(commDeaths / total)} of all fatalities`; c.appendChild(x); }
