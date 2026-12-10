@@ -599,12 +599,15 @@ function drawGeo() {
   const ssd = { type: "FeatureCollection", features: GEO.counties.features };
   feats.filter(f => f.properties.country !== "S. Sudan").forEach(f => g.append("path").attr("d", path(f)).attr("fill", css("--land-out")).attr("stroke", css("--rule")).attr("stroke-width", .8));
   const byC = d3.rollup(INCIDENTS, v => ({ n: v.length, f: sum(v) }), r => cnty(r.county));
+  const TONJ = ["Tonj East", "Tonj North", "Tonj South", "Rumbek North", "Cueibet"];
+  const tonjF = d3.sum(TONJ, k => (byC.get(k) || { f: 0 }).f);
+  const tonjNote = () => [`¶Hotspot|Tonj and northern Lakes · ${tonjF} reported fatalities`, "§Largely intercommunal violence (cattle raiding and revenge attacks) that also intersects with military dynamics: local authorities alleged that the attackers in the Tonj East cattle-camp attacks came from Unity State and included SPLA-IO forces."];
   // counties
   g.append("g").selectAll("path").data(GEO.counties.features).join("path").attr("d", path)
     .attr("fill", f => { const st = STATUS[f.properties.name]; if (!(LAYERS.control && st)) return css("--land"); return CONTROL[st[0]].hatch ? `url(#${hid}${st[0]})` : CONTROL[st[0]].col; })
     .attr("stroke", css("--sheet")).attr("stroke-width", .7)
     .on("mousemove", (ev, f) => { const nm = f.properties.name, st = STATUS[nm], c = byC.get(nm) || { n: 0, f: 0 };
-      geoTip.show(ev, "County", nm, [`¶Status|${st ? CONTROL[st[0]].name : CONTROL.gov.name}`, `¶November|${c.n} incidents · ${c.f} fatalities`, ...(st ? ["§" + st[1]] : [])]); })
+      geoTip.show(ev, "County", nm, [...(LAYERS.hot && TONJ.includes(nm) ? tonjNote() : []), `¶Status|${st ? CONTROL[st[0]].name : CONTROL.gov.name}`, `¶November|${c.n} incidents · ${c.f} fatalities`, ...(st ? ["§" + st[1]] : [])]); })
     .on("mouseleave", geoTip.hide);
   feats.filter(f => f.properties.country === "S. Sudan").forEach(f => g.append("path").attr("d", path(f)).attr("fill", "none").attr("stroke", css("--ink-2")).attr("stroke-width", 1.3).attr("pointer-events", "none"));
   // hotspots
