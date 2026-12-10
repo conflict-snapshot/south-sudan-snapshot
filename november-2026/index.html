@@ -456,7 +456,7 @@ const PHASES = [
   ["Polling date fixed", "2026-06-22", "2026-09-22", "#2F6FD6"],
   ["After dissolution", "2026-09-22", "2026-11-14", "#C8352B"],
   ["Registration, nominations and campaign", "2026-11-14", "2027-02-11", "#1F8A6E"],
-  ["Results and disputes", "2027-02-11", "2027-03-10", "#6B7480"],
+  ["Electoral outcome and possible dispute", "2027-02-11", "2027-03-31", "#6B7480"],
 ];
 // [date, label, detail, major?, side (1 above / -1 below), level]
 const MILES = [
@@ -486,27 +486,31 @@ function drawElection() {
   if (W < 1080) {  // vertical list on narrow screens
     const ol = document.createElement("ol"); ol.className = "elist";
     const items = MILES.map(m => ({ d: new Date(m[0]), t: m[1], x: m[2] }));
-    if (today > new Date("2026-05-20") && today < new Date("2027-03-10")) items.push({ d: today, t: days > 0 ? `Today · ${days} days until polling` : "Today", x: "", today: true });
+    if (today > new Date("2026-05-20") && today < new Date("2027-03-31")) items.push({ d: today, t: days > 0 ? `Today · ${days} days until polling` : "Today", x: "", today: true });
     items.sort((a, b) => a.d - b.d).forEach(it => { const li = document.createElement("li"); li.style.setProperty("--c", it.today ? css("--gov") : phaseOf(it.d)[3]); if (it.today) li.className = "today";
       const b = document.createElement("b"); b.textContent = dLong(it.d); const sp = document.createElement("span"); sp.textContent = it.t; li.append(b, sp); if (it.x) li.append(document.createElement("br"), it.x); ol.appendChild(li); });
     eBox.appendChild(ol); return;
   }
-  const H = 404, axisY = 196, bandY = axisY + 14, bandH = 22;
+  const H = 412, axisY = 196, bandY = axisY + 14, bandH = 30;
   const svg = svgIn(eBox, W, H, "Election timeline");
-  const x = d3.scaleTime([new Date("2026-05-20"), new Date("2027-03-10")], [8, W - 8]);
+  const x = d3.scaleTime([new Date("2026-05-20"), new Date("2027-03-31")], [8, W - 8]);
   // axis line
   svg.append("line").attr("x1", 8).attr("x2", W - 8).attr("y1", axisY).attr("y2", axisY).attr("stroke", css("--rule")).attr("stroke-width", 4).attr("stroke-linecap", "round");
-  svg.append("line").attr("x1", x(new Date("2026-05-20"))).attr("x2", x(Math.min(today, new Date("2027-03-10")))).attr("y1", axisY).attr("y2", axisY).attr("stroke", "#2F6FD6").attr("stroke-width", 4).attr("stroke-linecap", "round");
+  svg.append("line").attr("x1", x(new Date("2026-05-20"))).attr("x2", x(Math.min(today, new Date("2027-03-31")))).attr("y1", axisY).attr("y2", axisY).attr("stroke", "#2F6FD6").attr("stroke-width", 4).attr("stroke-linecap", "round");
   // phase bands
   PHASES.forEach(([n, a, b, c]) => {
     const x0 = x(new Date(a)), x1 = x(new Date(b));
     const g = svg.append("g");
     g.append("rect").attr("x", x0 + 1).attr("y", bandY).attr("width", Math.max(0, x1 - x0 - 2)).attr("height", bandH).attr("rx", 4).attr("fill", c);
     const cid = "pc" + Math.random().toString(36).slice(2); g.append("clipPath").attr("id", cid).append("rect").attr("x", x0 + 1).attr("y", bandY).attr("width", Math.max(0, x1 - x0 - 6)).attr("height", bandH);
-    g.append("text").attr("clip-path", `url(#${cid})`).attr("x", x0 + 7).attr("y", bandY + bandH / 2).attr("dy", ".35em").attr("font-size", 10.5).attr("font-weight", 700).attr("fill", "#fff").text(n);
+    const tx0 = g.append("text").attr("clip-path", `url(#${cid})`).attr("x", x0 + 7).attr("y", bandY + bandH / 2).attr("dy", ".35em").attr("font-size", 10.5).attr("font-weight", 700).attr("fill", "#fff").text(n);
+    if (tx0.node().getComputedTextLength() > x1 - x0 - 14 && n.includes(" ")) {  // wrap onto two lines
+      const w = n.split(" "); let best = 1, bd = 1e9; for (let i = 1; i < w.length; i++) { const d = Math.abs(w.slice(0, i).join(" ").length - w.slice(i).join(" ").length); if (d < bd) { bd = d; best = i; } }
+      tx0.text(null).attr("dy", null).attr("y", bandY + 12.5); tx0.append("tspan").attr("x", x0 + 7).text(w.slice(0, best).join(" ")); tx0.append("tspan").attr("x", x0 + 7).attr("dy", 11.5).text(w.slice(best).join(" "));
+    }
   });
   // month ticks
-  d3.timeMonths(new Date("2026-06-01"), new Date("2027-03-10")).forEach(d => {
+  d3.timeMonths(new Date("2026-06-01"), new Date("2027-03-31")).forEach(d => {
     svg.append("text").attr("x", x(d)).attr("y", bandY + bandH + 16).attr("text-anchor", "middle").attr("font-size", 10).attr("font-weight", d.getMonth() === 0 ? 700 : 400).attr("fill", css("--ink-3")).text(d.getMonth() === 0 ? "Jan 2027" : d3.timeFormat("%b")(d));
   });
   // markers and callouts
@@ -528,7 +532,7 @@ function drawElection() {
   });
   probe.remove();
   // today marker
-  if (today > new Date("2026-05-20") && today < new Date("2027-03-10")) {
+  if (today > new Date("2026-05-20") && today < new Date("2027-03-31")) {
     const tx = x(today);
     svg.append("line").attr("x1", tx).attr("x2", tx).attr("y1", 14).attr("y2", axisY).attr("stroke", css("--gov")).attr("stroke-dasharray", "2 3").attr("stroke-width", 1.5);
     svg.append("circle").attr("cx", tx).attr("cy", axisY).attr("r", 7).attr("fill", css("--gov")).attr("stroke", css("--sheet")).attr("stroke-width", 2.5);
